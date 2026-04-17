@@ -1,6 +1,6 @@
 # Energy-Efficient Low-Latency FPGA-Optimized Signed Multipliers
 
-A high-performance **signed 4×4 multiplier** optimized for Xilinx 7-Series FPGAs, built entirely from **LUT6/LUT6_2** primitives and **CARRY4** fast-carry chains. This design achieves minimal resource usage (11 LUTs + 2 CARRY4) while maintaining single-cycle combinational latency, making it ideal for DSP-intensive and resource-constrained FPGA applications.
+An area optimized **signed 4×4 multiplier** optimized for Xilinx 7-Series FPGAs, built entirely from **LUT6/LUT6_2** primitives and **CARRY4** fast-carry chains. This design achieves minimal resource usage (12 LUTs + 2 CARRY4) while maintaining single-cycle combinational latency, making it ideal for DSP-intensive and resource-constrained FPGA applications.
 
 ---
 
@@ -10,7 +10,7 @@ A high-performance **signed 4×4 multiplier** optimized for Xilinx 7-Series FPGA
 |---|---|
 | **Architecture** | LUT-based with Baugh–Wooley signed correction |
 | **Operands** | 4-bit signed × 4-bit signed → 8-bit signed product |
-| **Resources** | 11 LUTs (LUT6 / LUT6_2) + 2 CARRY4 primitives |
+| **Resources** | 12 LUTs (LUT6 / LUT6_2) + 2 CARRY4 primitives |
 | **Latency** | Purely combinational (single-cycle with I/O wrapper) |
 | **Target** | Xilinx 7-Series FPGAs (Artix-7, Kintex-7, Virtex-7, Zynq-7000) |
 | **Verification** | Exhaustively verified across all 256 signed input combinations |
@@ -22,7 +22,7 @@ A high-performance **signed 4×4 multiplier** optimized for Xilinx 7-Series FPGA
 ```
 LUT_based_4X4_Multiplier/
 ├── RTL/
-│   ├── Proposed_LUT.v              # Core multiplier: 11 LUTs + 2 CARRY4
+│   ├── Proposed_LUT.v              # Core multiplier: 11 LUTs + 2 CARRY4 (the LUT N° come from Negating Carry input)
 │   └── signed_LUT_based_wrap.v     # Clocked I/O wrapper for synthesis
 ├── Python_simulation/
 │   └── LUT_based_Signed_4x4_Multiplier.ipynb  # Behavioral simulation & verification
@@ -138,7 +138,7 @@ OK: exhaustive test passed for all a,b in [-8..7].
 
 ### Prerequisites
 
-- **RTL Synthesis**: Xilinx Vivado (2020.1 or later recommended)
+- **RTL Synthesis**: Xilinx Vivado 
 - **Python Simulation**: Python 3.8+ with Jupyter Notebook
 
 ### Synthesis (Vivado)
@@ -165,7 +165,7 @@ jupyter notebook LUT_based_Signed_4x4_Multiplier.ipynb
 
 | Resource | Count |
 |---|---|
-| LUTs | 11 |
+| LUTs | 12 |
 | CARRY4 | 2 |
 | Flip-Flops | 16 (wrapper I/O registers only) |
 | DSP Blocks | 0 |
@@ -188,5 +188,5 @@ Contributions, issues, and feature requests are welcome. Feel free to open an is
 ---
 
 ## 📬 Contact
+Email : ayoub.fellouh@etu.cyu.fr
 
-For questions or collaboration inquiries, please open a GitHub issue.
