@@ -1,4 +1,5 @@
-# Energy-Efficient Low-Latency FPGA-Optimized Signed Multipliers
+# LUT-Optimized 4×4 Signed Multiplier Design for Efficient Systolic Array-Based DNN Accelerators
+
 
 An area optimized **signed 4×4 multiplier** optimized for Xilinx 7-Series FPGAs, built entirely from **LUT6/LUT6_2** primitives and **CARRY4** fast-carry chains. This design achieves minimal resource usage (12 LUTs + 2 CARRY4) while maintaining single-cycle combinational latency, making it ideal for DSP-intensive and resource-constrained FPGA applications.
 
